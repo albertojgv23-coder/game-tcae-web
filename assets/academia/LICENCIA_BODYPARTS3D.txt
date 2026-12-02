@@ -1,0 +1,35 @@
+Corazón 3D de la Academia (assets/academia/corazon.glb)
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+Licencia: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html (actualizada el 27/02/2025; comprobada el 24/11/2026)
+Texto de la licencia: https://creativecommons.org/licenses/by/4.0/
+Datos: BodyParts3D 4.0 (isa_BP3D_4.0_obj_99), https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+Copia usada: repositorio público ashemag/human-atlas (commit 1c38bf35c254a891200d3cedecfd57abebe83d8d), que ya la había
+convertido a metros con el eje Y hacia arriba y simplificado con meshoptimizer (error relativo 0,002).
+
+Cambios hechos para GAME TCAE (herramientas/academia/corazon_bp3d.py):
+- Solo se usan las piezas del corazón y de los grandes vasos; se agrupan con los nombres de la presentación del Tema 5.
+- La pared de los ventrículos (FJ2428) se reparte en ventrículo derecho e izquierdo según la cavidad más cercana.
+- La aorta descendente y la vena cava inferior se recortan por debajo del corazón.
+- Se reduce el número de triángulos (unos 18 700 en total) para que se mueva bien en el móvil.
+- Se centra en el origen y se guarda en formato glTF binario sin normales (las calcula el juego).
+La lista de piezas de BodyParts3D que forman cada grupo está en corazon.json.
+
+Esqueleto 3D de la Academia (assets/academia/esqueleto.glb), Tema 3 · desde la versión 0.5.5
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+Misma licencia, mismos datos (BodyParts3D 4.0, isa_BP3D_4.0_obj_99) y misma copia (ashemag/human-atlas, commit
+1c38bf35c254a891200d3cedecfd57abebe83d8d), modelo de varón adulto.
+
+Cambios hechos para GAME TCAE (herramientas/academia/esqueleto_bp3d.py):
+- Solo se usan las piezas del esqueleto: huesos, cartílagos costales, discos intervertebrales y dientes. Se quitan las piezas
+  que BodyParts3D clasifica en el esqueleto pero no son huesos del tema (músculos, los demás cartílagos, como los de la laringe,
+  encía y sesamoideos) y las que no encajan en ningún grupo.
+- Las piezas se agrupan por hueso con los nombres de la presentación del Tema 3 (los dos lados juntos): 42 grupos para tocar y
+  los dientes, que se ven pero no se tocan.
+- Se reduce el número de triángulos (al 20 % de cada pieza, con un mínimo de 70 y de 28 por centímetro de largo; unos 71 500
+  en total) para que se mueva bien en el móvil.
+- Se pone de pie con los pies en y = 0, centrado y mirando al frente, y se guarda en formato glTF binario sin normales.
+- No están en BodyParts3D y por eso no salen: el cóccix, los lagrimales, los cornetes y los huesecillos del oído. El juego lo
+  dice en la zona correspondiente.
+La lista de piezas de BodyParts3D que forman cada grupo está en esqueleto.json.

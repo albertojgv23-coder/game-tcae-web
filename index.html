@@ -452,6 +452,22 @@ button.op.ex-op.sel{border-color:var(--teal);background:#e6f3f6}
 .ac-rel button.bien,.ac-clas-f.bien{border-color:var(--verde);background:#e8f6ee}.ac-rel button.mal,.ac-clas-f.mal{border-color:var(--rojo);background:#fbeceb}
 .ac-ord-sel{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;margin:8px 0;padding:6px;border:1.5px dashed var(--linea);border-radius:12px}
 .chip.bien{border-color:var(--verde);background:#e8f6ee}.chip.mal{border-color:var(--rojo);background:#fbeceb}
+/* «Monta y pon en marcha» (0.6.0) */
+.mon-fases{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.mon-fases span{padding:4px 10px;border-radius:999px;background:#eef2f4;font-size:13px;color:var(--gris)}
+.mon-fases span.on{background:var(--teal);color:#fff;font-weight:700}.mon-fases span.hecha{background:#e8f6ee;color:#1d6b43}
+.mon-lienzo{max-width:430px;margin:6px auto;background:#fbfcfd;border:1.5px solid var(--linea);border-radius:14px;padding:4px}
+.mon-svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mon-zona{fill:#f1f6f8;stroke:#d5e3e8;stroke-width:.4}.mon-leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:12.5px;color:#4d5f68;padding:2px 4px 4px}.mon-leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #c9d6dc;background:#f1f6f8;margin-right:5px;vertical-align:-2px}
+.mon-tramo polyline{fill:none;stroke:#9aa7b0;stroke-width:.8;stroke-dasharray:2 1.6}
+.mon-tramo.puesto polyline{stroke:#2c7a8c;stroke-dasharray:none;stroke-width:1}#mon-fl path{fill:#2c7a8c}
+.mon-tramo.ok polyline{stroke:var(--verde)}.mon-tramo.para polyline{stroke:var(--rojo);stroke-width:1.5}
+.mon-sent{cursor:pointer}.mon-sent circle{fill:#fff;stroke:#2c7a8c;stroke-width:.6}.mon-sent.vacio circle{stroke:#c58b16;fill:#fff7e6}.mon-sent text{fill:#b07a10;font-weight:700;pointer-events:none}.mon-sent path{fill:#2c7a8c;pointer-events:none}
+.mon-nodo rect{fill:#fff;stroke:#9aa7b0;stroke-width:.5}.mon-nodo text{pointer-events:none}
+.mon-nodo.vacio rect{stroke-dasharray:1.6 1.2;fill:#fafbfc}.mon-nodo .q{fill:#b0bcc3}
+.mon-nodo.lleno rect{fill:#e6f3f6;stroke:#2c7a8c;stroke-width:.6}.mon-nodo.fijo rect{fill:#fdf3e3;stroke:#d9a441}.mon-nodo text.n{fill:#1f2d33}
+.mon-nodo[data-h]{cursor:pointer}.mon-nodo.ok rect{stroke:var(--verde);fill:#e8f6ee}.mon-nodo.para rect{stroke:var(--rojo);stroke-width:1;fill:#fbeceb}
+#mon-gota{fill:var(--mon-gota,#c0392b);stroke:#fff;stroke-width:.6}#mon-det:empty{display:none}.mon-bandeja{flex-wrap:wrap;margin:6px 0;position:sticky;bottom:0;z-index:2;background:#fff;padding:6px 2px;border-top:1px solid var(--linea);max-height:34vh;overflow-y:auto}@media (max-width:640px){.mon-bandeja{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;scrollbar-width:thin}.mon-bandeja .chip{flex:none}}
+.mon-nodo[data-h]:focus-visible rect,.mon-sent:focus-visible circle{stroke:#0b5cad;stroke-width:1.2}.mon-nodo:focus,.mon-sent:focus{outline:none}
 .ac-clas{display:flex;flex-direction:column;gap:6px}.ac-clas-f{border:1.5px solid var(--linea);border-radius:12px;padding:8px 10px}.ac-clas-f>span{font-weight:700;display:block;margin-bottom:4px}.ac-clas-f small{color:var(--gris)}
 .ac-des{border-top:1px solid var(--linea);padding:8px 0}.ac-des textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--linea);border-radius:10px;padding:8px}
 .ac-modelo{background:#f1f8fa;border-radius:10px;padding:6px 10px;margin-top:6px}
@@ -497,6 +513,11 @@ button.op.ex-op.sel{border-color:var(--teal);background:#e6f3f6}
 .as-pasos{padding-left:20px;margin:6px 0;font-size:13px}.as-pasos li{cursor:pointer;padding:2px 0}.as-pasos li.on{font-weight:700;color:var(--teal)}.as-pasos li.hecho{color:#6b7a84}
 .av-tabla td,.av-tabla th{vertical-align:top}
 .av-apa tr[data-fila]{cursor:pointer}.av-apa tr.on{background:#e6f3f6}
+.av-apa-w{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:10px;align-items:start}.av-apa-w figure{margin:0;text-align:center}.av-apa-w figcaption{font-size:12px;color:var(--gris);margin-top:2px}
+@media (max-width:640px){.av-apa-w{grid-template-columns:1fr}.av-apa-w figure svg{max-width:190px;margin:0 auto;display:block}}
+.av-apa-cuerpo .sil>*{fill:#f3e9df;stroke:#cdb8a5;stroke-width:.6}.av-apa-cuerpo .lado{fill:#7b8a91}
+.av-apa-cuerpo .sis{display:none;stroke:var(--c);fill:none}.av-apa-cuerpo .sis.on{display:inline}.av-apa-cuerpo .sis .r,.av-apa-cuerpo .sis .art circle,.av-apa-cuerpo .sis .gang circle{fill:var(--c);fill-opacity:.55;stroke:var(--c);stroke-width:.7}
+.av-apa-cuerpo .sis .ven{stroke:#3d5fa8}.s-respiratorio{--c:#3d86c6}.s-digestivo{--c:#c9822b}.s-reproductor{--c:#b05a8a}.s-locomotor{--c:#6f7782}.s-urinario{--c:#c9a21b}.s-cardiovascular{--c:#c0392b}.s-endocrino{--c:#7d4fb3}.s-nervioso{--c:#d98e04}.s-linfatico{--c:#2f9466}
 .av-cav,.av-abd{display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:12px;align-items:start}
 @media (max-width:560px){.av-cav,.av-abd{grid-template-columns:1fr}.av-cuerpo-lado{max-width:200px}}
 .av-zona{cursor:pointer;stroke-width:1.5;opacity:.75}.av-zona.dor{fill:#b9a2e6;stroke:#6a4fa8}.av-zona.ven{fill:#f4b183;stroke:#c0662a}.av-zona.on{opacity:1;stroke-width:3}
